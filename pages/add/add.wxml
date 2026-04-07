@@ -1,0 +1,72 @@
+<view class="add-page flex-col box-border">
+  <view class="type-tabs flex-row align-center box-border">
+    <view
+      class="tab-item flex-col align-center justify-center {{type === 'expense' ? 'tab-item-active' : ''}}"
+      data-type="expense"
+      bindtap="handleTypeChange"
+      hover-class="tab-hover"
+    >
+      <text class="tab-text">支出</text>
+      <view class="tab-line"></view>
+    </view>
+    <view
+      class="tab-item flex-col align-center justify-center {{type === 'income' ? 'tab-item-active' : ''}}"
+      data-type="income"
+      bindtap="handleTypeChange"
+      hover-class="tab-hover"
+    >
+      <text class="tab-text">收入</text>
+      <view class="tab-line"></view>
+    </view>
+  </view>
+
+  <view class="amount-wrap flex-col justify-center box-border">
+    <text class="amount-text">{{amountStr}}</text>
+  </view>
+
+  <scroll-view class="category-scroll" scroll-y="true" enhanced="true" show-scrollbar="false">
+    <view class="category-grid flex-row box-border">
+      <view
+        class="category-item flex-col align-center justify-center box-border"
+        wx:for="{{currentCategories}}"
+        wx:key="id"
+        data-index="{{index}}"
+        bindtap="handleCategorySelect"
+        hover-class="item-hover"
+      >
+        <view class="icon-badge flex-row align-center justify-center {{selectedCategory.id === item.id ? 'icon-badge-active' : ''}}">
+          <text class="category-icon">{{item.icon}}</text>
+        </view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="keyboard-panel flex-row box-border">
+    <view class="number-keyboard box-border">
+      <view
+        class="number-key flex-row align-center justify-center"
+        wx:for="{{keyboardKeys}}"
+        wx:key="*this"
+        data-key="{{item}}"
+        bindtap="handleKeyTap"
+        hover-class="key-hover"
+      >
+        <text class="number-key-text {{item === 'del' ? 'number-key-del' : ''}}">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="action-keyboard flex-col box-border">
+      <picker mode="date" value="{{date}}" bindchange="handleDateChange" class="date-picker">
+        <view class="action-btn date-btn flex-col align-center justify-center box-border" hover-class="key-hover">
+          <text class="date-icon">📅</text>
+          <text class="date-text">{{date}}</text>
+        </view>
+      </picker>
+
+      <view class="action-btn done-btn flex-row align-center justify-center box-border" bindtap="handleSubmit" hover-class="done-hover">
+        <text class="done-text">完成</text>
+      </view>
+    </view>
+  </view>
+</view>

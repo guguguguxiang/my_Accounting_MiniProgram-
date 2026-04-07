@@ -1,0 +1,193 @@
+page {
+  background: var(--bg-color);
+}
+
+.index-page {
+  min-height: 100vh;
+  padding: 24rpx 24rpx 180rpx;
+  background: var(--bg-color);
+}
+
+.summary-card {
+  margin-top: 12rpx;
+  padding: 36rpx 32rpx;
+  border-radius: 28rpx;
+  background: var(--card-bg);
+  color: #ffffff;
+}
+
+.summary-title {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 28rpx;
+}
+
+.summary-balance {
+  margin-top: 22rpx;
+  text-align: center;
+  font-size: 72rpx;
+  line-height: 1;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.summary-footer {
+  margin-top: 40rpx;
+}
+
+.summary-item {
+  width: 50%;
+}
+
+.summary-item-right {
+  align-items: flex-end;
+}
+
+.summary-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.summary-value {
+  margin-top: 10rpx;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.income-text {
+  color: var(--income-color);
+}
+
+.expense-text {
+  color: var(--expense-color);
+}
+
+.quick-grid {
+  margin-top: 24rpx;
+  padding: 18rpx 12rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+}
+
+.quick-item {
+  width: 25%;
+  padding: 12rpx 0;
+  border-radius: 16rpx;
+}
+
+.quick-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
+  background: #f3f3f3;
+  font-size: 34rpx;
+}
+
+.quick-text {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.quick-hover {
+  background: #f7f7f7;
+}
+
+.record-section {
+  margin-top: 24rpx;
+}
+
+.record-group {
+  margin-bottom: 22rpx;
+}
+
+.group-header {
+  padding: 0 6rpx;
+  margin-bottom: 12rpx;
+}
+
+.group-date {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #242424;
+}
+
+.group-expense {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.record-card {
+  border-radius: 20rpx;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.record-item {
+  min-height: 118rpx;
+  padding: 18rpx 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-icon-wrap {
+  width: 74rpx;
+  height: 74rpx;
+  border-radius: 18rpx;
+  background: #f1f1f1;
+  margin-right: 18rpx;
+}
+
+.record-icon {
+  font-size: 34rpx;
+}
+
+.record-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.record-name {
+  font-size: 30rpx;
+  color: #222222;
+  font-weight: 600;
+}
+
+.record-remark {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #777777;
+}
+
+.record-time {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9a9a9a;
+}
+
+.record-amount {
+  margin-left: 12rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.record-hover {
+  background: #f8f8f8;
+}
+
+.empty-wrap {
+  margin-top: 120rpx;
+}
+
+.empty-icon {
+  font-size: 72rpx;
+}
+
+.empty-text {
+  margin-top: 18rpx;
+  font-size: 28rpx;
+  color: #909090;
+}

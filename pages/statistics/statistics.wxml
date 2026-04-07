@@ -1,0 +1,83 @@
+<view class="statistics-page box-border">
+  <view class="header-card flex-row align-center justify-between box-border">
+    <text class="header-title">收支统计</text>
+    <picker mode="date" fields="month" value="{{currentMonth}}" bindchange="handleMonthChange">
+      <view class="month-picker flex-row align-center" hover-class="picker-hover">
+        <text class="month-text">{{monthLabel}}</text>
+        <text class="month-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="type-switch flex-row box-border">
+    <view
+      class="type-item flex-row align-center justify-center {{statType === 'expense' ? 'type-item-active' : ''}}"
+      data-type="expense"
+      bindtap="handleTypeSwitch"
+      hover-class="picker-hover"
+    >
+      <text class="type-text">支出</text>
+    </view>
+    <view
+      class="type-item flex-row align-center justify-center {{statType === 'income' ? 'type-item-active' : ''}}"
+      data-type="income"
+      bindtap="handleTypeSwitch"
+      hover-class="picker-hover"
+    >
+      <text class="type-text">收入</text>
+    </view>
+  </view>
+
+  <view class="summary-card box-border">
+    <view class="summary-row flex-row align-center justify-between">
+      <text class="summary-label">总收入</text>
+      <text class="summary-value income-text">+{{totalIncomeText}}</text>
+    </view>
+    <view class="summary-row flex-row align-center justify-between">
+      <text class="summary-label">总支出</text>
+      <text class="summary-value expense-text">-{{totalExpenseText}}</text>
+    </view>
+    <view class="summary-row flex-row align-center justify-between summary-row-last">
+      <text class="summary-label">净额</text>
+      <text class="summary-value {{netAmount >= 0 ? 'income-text' : 'expense-text'}}">
+        {{netAmount >= 0 ? '+' : ''}}{{netAmountText}}
+      </text>
+    </view>
+  </view>
+
+  <view class="chart-card box-border">
+    <canvas type="2d" id="donutCanvas" class="donut-canvas" bindtap="handleChartTap"></canvas>
+    <view class="detail-panel" wx:if="{{activeSlice}}">
+      <text class="detail-title">{{activeSlice.icon}} {{activeSlice.categoryName}}</text>
+      <text class="detail-text">金额：{{activeSlice.amountText}}</text>
+      <text class="detail-text">占比：{{activeSlice.percent}}%</text>
+    </view>
+  </view>
+
+  <view class="rank-card box-border">
+    <text class="rank-title">{{rankTitleText}}</text>
+
+    <block wx:if="{{rankList.length > 0}}">
+      <view class="rank-item flex-row align-center" wx:for="{{rankList}}" wx:key="categoryName">
+        <view class="rank-left flex-row align-center">
+          <view class="rank-icon-wrap flex-row align-center justify-center">
+            <text class="rank-icon">{{item.icon}}</text>
+          </view>
+          <text class="rank-name">{{item.categoryName}}</text>
+        </view>
+
+        <view class="rank-progress">
+          <view class="progress-track"></view>
+          <view class="progress-fill" style="width: {{item.percent}}%; background-color: {{item.color}};"></view>
+        </view>
+
+        <text class="rank-percent">{{item.percent}}%</text>
+      </view>
+    </block>
+
+    <view class="empty-wrap flex-col align-center justify-center" wx:else>
+      <text class="empty-icon">📉</text>
+      <text class="empty-text">{{emptyRankText}}</text>
+    </view>
+  </view>
+</view>

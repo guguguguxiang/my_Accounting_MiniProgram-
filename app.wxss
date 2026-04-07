@@ -1,0 +1,38 @@
+page {
+  --primary-color: #FF6B00;
+  --income-color: #00B578;
+  --expense-color: #FA5151;
+  --bg-color: #F5F5F5;
+  --card-bg: #1A1A1A;
+
+  background-color: var(--bg-color);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Segoe UI, Arial, sans-serif;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.box-border {
+  box-sizing: border-box;
+}

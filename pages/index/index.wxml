@@ -1,0 +1,77 @@
+<view class="index-page box-border">
+  <view class="summary-card flex-col box-border">
+    <text class="summary-title">本月结余 (元)</text>
+    <text class="summary-balance">{{monthSummary.balance}}</text>
+
+    <view class="summary-footer flex-row align-center justify-between">
+      <view class="summary-item flex-col">
+        <text class="summary-label">收入</text>
+        <text class="summary-value income-text">{{monthSummary.totalIncome}}</text>
+      </view>
+      <view class="summary-item flex-col summary-item-right">
+        <text class="summary-label">支出</text>
+        <text class="summary-value expense-text">{{monthSummary.totalExpense}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="quick-grid flex-row align-center justify-between box-border">
+    <view class="quick-item flex-col align-center" hover-class="quick-hover">
+      <view class="quick-icon flex-row align-center justify-center">📊</view>
+      <text class="quick-text">报表</text>
+    </view>
+    <view class="quick-item flex-col align-center" hover-class="quick-hover">
+      <view class="quick-icon flex-row align-center justify-center">💰</view>
+      <text class="quick-text">资产</text>
+    </view>
+    <view class="quick-item flex-col align-center" hover-class="quick-hover">
+      <view class="quick-icon flex-row align-center justify-center">🎯</view>
+      <text class="quick-text">预算</text>
+    </view>
+    <view class="quick-item flex-col align-center" hover-class="quick-hover">
+      <view class="quick-icon flex-row align-center justify-center">⚙️</view>
+      <text class="quick-text">设置</text>
+    </view>
+  </view>
+
+  <view class="record-section box-border">
+    <block wx:if="{{groupedRecords.length > 0}}">
+      <view class="record-group" wx:for="{{groupedRecords}}" wx:key="dateStr">
+        <view class="group-header flex-row align-center justify-between">
+          <text class="group-date">{{item.dateTitle}}</text>
+          <text class="group-expense">支出 ¥{{item.dayExpenseText}}</text>
+        </view>
+
+        <view class="record-card">
+          <view
+            class="record-item flex-row align-center box-border"
+            wx:for="{{item.list}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            bindlongpress="deleteItem"
+            hover-class="record-hover"
+          >
+            <view class="record-icon-wrap flex-row align-center justify-center">
+              <text class="record-icon">{{item.categoryIcon}}</text>
+            </view>
+
+            <view class="record-main flex-col">
+              <text class="record-name">{{item.categoryName}}</text>
+              <text class="record-remark" wx:if="{{item.remark}}">{{item.remark}}</text>
+              <text class="record-time">{{item.timeText}}</text>
+            </view>
+
+            <text class="record-amount {{item.type === 'income' ? 'income-text' : 'expense-text'}}">
+              {{item.amountText}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view class="empty-wrap flex-col align-center justify-center" wx:else>
+      <text class="empty-icon">🧾</text>
+      <text class="empty-text">暂无账单，快去记一笔吧</text>
+    </view>
+  </view>
+</view>
